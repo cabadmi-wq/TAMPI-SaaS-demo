@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ business_name }} | TAMPI</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>{{ business_name }}</h1>
+    <p>TAMPI VOICE 1.2 — backend de voz con Google OAuth y calendario persistente.</p>
+    <div class="grid">
+      <div><b>Business ID</b><span>{{ business_id }}</span></div>
+      <div><b>Google Calendar</b><span>{{ "Conectado" if calendar_enabled else "Pendiente de conectar" }}</span></div>
+    </div>
+    <p class="small">Administración del calendario: <a href="/admin/google-connect">Conectar Google Calendar</a></p>
+    <p class="small">Estado técnico: <a href="/health">/health</a></p>
+  </main>
+</body>
+</html>

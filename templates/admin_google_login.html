@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Conectar Google Calendar | TAMPI</title><link rel="stylesheet" href="/static/style.css">
+</head>
+<body><main class="card">
+  <h1>Conectar Google Calendar</h1>
+  <p>Acceso de administración para configurar el calendario de TAMPI VOICE.</p>
+  {% if error %}<div class="alert error">{{ error }}</div>{% endif %}
+  <form method="post" action="/admin/google-connect">
+    <label>Clave de administración</label>
+    <input type="password" name="admin_token" required autocomplete="current-password">
+    <label>ID del negocio</label>
+    <input type="text" name="business_id" value="{{ config_business_id|default('demo-business') }}" required>
+    <label>ID del calendario</label>
+    <input type="text" name="calendar_id" value="primary" required>
+    <p class="hint">Para conectar el calendario principal de la cuenta Google, deja <b>primary</b>.</p>
+    <button type="submit">Continuar</button>
+  </form>
+</main></body></html>

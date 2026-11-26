@@ -1,0 +1,313 @@
+{
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "business_info",
+        "description": "Obtiene la información básica del negocio.",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": []
+        },
+        "strict": true
+      },
+      "server": {
+        "url": "https://tampi-voice.onrender.com/webhook/vapi"
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "check_availability",
+        "description": "Consulta disponibilidad real en Google Calendar. Antes de llamarla, resuelve la fecha con business_datetime. Si el cliente da un día de semana, envía ese día en requested_weekday para que el backend compruebe que coincide con la fecha.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "date": {
+              "type": "string",
+              "description": "Fecha concreta YYYY-MM-DD en America/Guayaquil."
+            },
+            "time": {
+              "type": "string",
+              "description": "Hora local HH:MM en formato 24 horas."
+            },
+            "duration_minutes": {
+              "type": "number",
+              "description": "Duración de la cita en minutos. Usa 60 si no se especificó."
+            },
+            "requested_weekday": {
+              "type": "string",
+              "description": "Día de semana dicho explícitamente por el cliente, por ejemplo viernes. Usa cadena vacía si no mencionó un día. No inventes ni resuelvas contradicciones."
+            }
+          },
+          "required": [
+            "date",
+            "time",
+            "duration_minutes",
+            "requested_weekday"
+          ]
+        },
+        "strict": true
+      },
+      "server": {
+        "url": "https://tampi-voice.onrender.com/webhook/vapi"
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "book_appointment",
+        "description": "Crea una cita real en Google Calendar. Úsala solo después de comprobar disponibilidad, recopilar y validar los datos, y recibir una confirmación explícita del cliente. El backend volverá a validar día/fecha, futuro, teléfono y disponibilidad.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "date": {
+              "type": "string",
+              "description": "Fecha confirmada YYYY-MM-DD en America/Guayaquil."
+            },
+            "time": {
+              "type": "string",
+              "description": "Hora confirmada HH:MM formato 24 horas."
+            },
+            "duration_minutes": {
+              "type": "number",
+              "description": "Duración de la cita en minutos. Usa 60 si no se especificó."
+            },
+            "customer_name": {
+              "type": "string",
+              "description": "Nombre completo confirmado por el cliente."
+            },
+            "customer_phone": {
+              "type": "string",
+              "description": "Teléfono completo confirmado. Para Ecuador, móvil local de 10 dígitos."
+            },
+            "service_name": {
+              "type": "string",
+              "description": "Servicio que desea reservar."
+            },
+            "notes": {
+              "type": "string",
+              "description": "Observaciones adicionales; usa cadena vacía si no hay."
+            },
+            "requested_weekday": {
+              "type": "string",
+              "description": "Día de semana que el cliente mencionó explícitamente, por ejemplo viernes. Cadena vacía si no mencionó día."
+            }
+          },
+          "required": [
+            "date",
+            "time",
+            "duration_minutes",
+            "customer_name",
+            "customer_phone",
+            "service_name",
+            "notes",
+            "requested_weekday"
+          ]
+        },
+        "strict": true
+      },
+      "server": {
+        "url": "https://tampi-voice.onrender.com/webhook/vapi"
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "product_catalog",
+        "description": "Obtiene el catálogo de productos configurado para el negocio.",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": []
+        },
+        "strict": true
+      },
+      "server": {
+        "url": "https://tampi-voice.onrender.com/webhook/vapi"
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "find_product",
+        "description": "Busca productos del catálogo por nombre, código o texto relacionado.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "description": "Texto que se desea buscar."
+            }
+          },
+          "required": [
+            "query"
+          ]
+        },
+        "strict": true
+      },
+      "server": {
+        "url": "https://tampi-voice.onrender.com/webhook/vapi"
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "create_order",
+        "description": "Prepara un pedido después de confirmar productos y datos del cliente. No debe confirmar pago.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "customer_name": {
+              "type": "string",
+              "description": "Nombre del cliente."
+            },
+            "customer_phone": {
+              "type": "string",
+              "description": "Teléfono del cliente."
+            },
+            "items": {
+              "type": "array",
+              "description": "Productos del pedido con cantidad y datos disponibles."
+            }
+          },
+          "required": [
+            "customer_name",
+            "customer_phone",
+            "items"
+          ]
+        },
+        "strict": true
+      },
+      "server": {
+        "url": "https://tampi-voice.onrender.com/webhook/vapi"
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "business_datetime",
+        "description": "Obtiene la fecha, hora, día de la semana y fecha de mañana actuales del negocio en America/Guayaquil. Úsala para interpretar hoy, mañana, pasado mañana y días de semana; no dependas de fechas memorizadas.",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": []
+        },
+        "strict": true
+      },
+      "server": {
+        "url": "https://tampi-voice.onrender.com/webhook/vapi"
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "find_appointments",
+        "description": "Busca citas recientes y futuras en Google Calendar del negocio, asociadas al teléfono proporcionado. Úsala antes de cancelar o reprogramar. Si hay varias citas, pide al cliente que elija por fecha y hora.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "customer_phone": {
+              "type": "string",
+              "description": "Teléfono que el cliente utilizó al reservar. Solicítalo si no está disponible."
+            }
+          },
+          "required": [
+            "customer_phone"
+          ]
+        },
+        "strict": true
+      },
+      "server": {
+        "url": "https://tampi-voice.onrender.com/webhook/vapi"
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "cancel_appointment",
+        "description": "Cancela una cita real en Google Calendar. Primero encuentra la cita con find_appointments, confirma cuál desea cancelar, pide una confirmación explícita y llama con confirmed=true. El backend verifica que el teléfono corresponda a la cita.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "event_id": {
+              "type": "string",
+              "description": "ID exacto de la cita devuelto por find_appointments. No lo inventes."
+            },
+            "customer_phone": {
+              "type": "string",
+              "description": "Teléfono asociado a la cita."
+            },
+            "confirmed": {
+              "type": "boolean",
+              "description": "Debe ser true únicamente después de que el cliente confirme explícitamente la cancelación."
+            }
+          },
+          "required": [
+            "event_id",
+            "customer_phone",
+            "confirmed"
+          ]
+        },
+        "strict": true
+      },
+      "server": {
+        "url": "https://tampi-voice.onrender.com/webhook/vapi"
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "reschedule_appointment",
+        "description": "Reprograma una cita existente. Primero busca la cita con find_appointments, confirma cuál desea cambiar y la nueva fecha/hora, solicita confirmación explícita y llama con confirmed=true. El backend verifica el teléfono, comprueba el nuevo horario excluyendo la cita actual y mantiene la cita original si el nuevo horario está ocupado.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "event_id": {
+              "type": "string",
+              "description": "ID exacto de la cita devuelto por find_appointments. No lo inventes."
+            },
+            "customer_phone": {
+              "type": "string",
+              "description": "Teléfono asociado a la cita."
+            },
+            "new_date": {
+              "type": "string",
+              "description": "Nueva fecha confirmada YYYY-MM-DD en America/Guayaquil."
+            },
+            "new_time": {
+              "type": "string",
+              "description": "Nueva hora confirmada HH:MM formato 24 horas."
+            },
+            "duration_minutes": {
+              "type": "number",
+              "description": "Duración de la cita en minutos."
+            },
+            "confirmed": {
+              "type": "boolean",
+              "description": "Debe ser true únicamente después de que el cliente confirme el cambio de fecha y hora."
+            },
+            "requested_weekday": {
+              "type": "string",
+              "description": "Día de semana mencionado explícitamente para la nueva fecha. Cadena vacía si no mencionó día."
+            }
+          },
+          "required": [
+            "event_id",
+            "customer_phone",
+            "new_date",
+            "new_time",
+            "duration_minutes",
+            "confirmed",
+            "requested_weekday"
+          ]
+        },
+        "strict": true
+      },
+      "server": {
+        "url": "https://tampi-voice.onrender.com/webhook/vapi"
+      }
+    }
+  ]
+}

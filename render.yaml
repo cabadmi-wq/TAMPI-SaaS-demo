@@ -1,0 +1,45 @@
+services:
+  - type: web
+    name: tampi-voice
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: TIMEZONE
+        value: America/Guayaquil
+      - key: BUSINESS_ID
+        value: demo-business
+      - key: BUSINESS_NAME
+        value: TAMPI VOICE
+      - key: GOOGLE_REDIRECT_URI
+        value: https://tampi-voice.onrender.com/oauth2/callback
+      - key: GOOGLE_CALENDAR_ID
+        value: primary
+      - key: DATABASE_URL
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: TAMPI_ADMIN_TOKEN
+        sync: false
+      - key: TAMPI_MASTER_KEY
+        sync: false
+      - key: WHATSAPP_VERIFY_TOKEN
+        sync: false
+      - key: WHATSAPP_ACCESS_TOKEN
+        sync: false
+      - key: WHATSAPP_PHONE_NUMBER_ID
+        sync: false
+      - key: WHATSAPP_BUSINESS_ACCOUNT_ID
+        sync: false
+      - key: WHATSAPP_API_VERSION
+        value: v27.0
+      - key: WHATSAPP_APP_SECRET
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-120b
+      - key: PRODUCTS_JSON
+        value: "[]"

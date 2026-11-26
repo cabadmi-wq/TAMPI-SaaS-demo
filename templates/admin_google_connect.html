@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Google Calendar | TAMPI</title><link rel="stylesheet" href="/static/style.css">
+</head>
+<body><main class="card">
+  <h1>Google Calendar — TAMPI VOICE</h1>
+  <p>Negocio: <b>{{ business_id }}</b></p>
+  <p>Calendario: <b>{{ calendar_id }}</b></p>
+  {% if error %}<div class="alert error">{{ message }}</div>{% elif message %}<div class="alert success">{{ message }}</div>{% endif %}
+  <div class="status {{ 'connected' if connected else 'pending' }}">
+    <b>Estado:</b> {{ 'Conectado' if connected else 'Pendiente de conectar' }}
+    {% if connected_at %}<small>Última autorización: {{ connected_at }}</small>{% endif %}
+  </div>
+  {% if connected %}
+    <p>El calendario está conectado. TAMPI podrá consultar disponibilidad y crear eventos usando esta cuenta.</p>
+    <form method="get" action="/oauth2/start"><button type="submit">Volver a autorizar</button></form>
+    <form method="post" action="/admin/google-disconnect" onsubmit="return confirm('¿Desconectar este calendario?')"><button class="secondary" type="submit">Desconectar calendario</button></form>
+  {% else %}
+    <p>Al continuar, Google solicitará permiso para consultar disponibilidad y crear/editar eventos del calendario.</p>
+    <a class="button" href="/oauth2/start">Conectar con Google</a>
+  {% endif %}
+  <form method="post" action="/admin/google-logout"><button class="secondary" type="submit">Cerrar sesión de administración</button></form>
+</main></body></html>
